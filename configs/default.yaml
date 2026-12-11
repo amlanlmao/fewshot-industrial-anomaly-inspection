@@ -1,0 +1,38 @@
+project:
+  name: "fewshot-industrial-anomaly-inspection"
+  seed: 42
+camera:
+  device_index: 0
+  width: 1920
+  height: 1080
+  autofocus: 0
+  focus: 35
+  auto_exposure: 0.25
+  exposure: -6
+  auto_wb: 0
+serial:
+  port: "COM3"
+  baudrate: 115200
+  timeout_sec: 1.0
+model:
+  image_size: [256, 256]
+  precision: "16-mixed"
+  batch_size: 4
+  few_shot_splits: [5, 10, 20, 50]
+  patchcore:
+    backbone: "wide_resnet50_2"
+    layers: ["layer2", "layer3"]
+    coreset_sampling_ratio: 0.1
+    num_neighbors: 9
+  padim:
+    backbone: "resnet18"
+    layers: ["layer1", "layer2", "layer3"]
+    n_features: 100
+decision:
+  tau_low: 0.35
+  tau_high: 0.65
+  uncertainty_max: 0.15
+paths:
+  db_path: "data/inspections.db"
+  inspections_dir: "data/inspections"
+  heatmaps_dir: "data/heatmaps"
